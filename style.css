@@ -1,0 +1,117 @@
+/* ========================================================
+   SANJEEVANI CLINIC - LIGHTWEIGHT STYLESHEET
+   ======================================================== */
+
+body {
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Custom font definitions */
+.font-poppins {
+    font-family: 'Poppins', sans-serif;
+}
+
+.font-handwriting-kalam {
+    font-family: 'Kalam', cursive;
+    font-weight: 700;
+}
+
+.font-handwriting-caveat {
+    font-family: 'Caveat', cursive;
+    font-weight: 700;
+    font-size: 1.25rem;
+}
+
+/* Paper Skins */
+.paper-theme-white {
+    background-color: #ffffff;
+    background-image: radial-gradient(#e2e8f0 1.2px, transparent 0);
+    background-size: 24px 24px;
+}
+
+.paper-theme-vintage {
+    background-color: #fcf8f0;
+    background-image: radial-gradient(#ebdcb9 1px, transparent 0);
+    background-size: 24px 24px;
+}
+
+.paper-theme-grid {
+    background-color: #f6faff;
+    background-image: 
+        linear-gradient(to right, rgba(59, 130, 246, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(59, 130, 246, 0.05) 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+/* Ink Colors */
+.ink-blue {
+    color: #1d4ed8 !important; /* Classic Ballpen Royal Blue */
+}
+
+.ink-black {
+    color: #0f172a !important; /* Charcoal Black */
+}
+
+.ink-green {
+    color: #047857 !important; /* Medical Practitioner Green */
+}
+
+/* Stamps and Seal tilts */
+.stamp-rotation {
+    transform: rotate(-10deg);
+}
+
+.seal-rotation {
+    transform: rotate(12deg);
+}
+
+/* Responsive scaling for A4 preview */
+@media (max-width: 1024px) {
+    #prescription-paper {
+        transform: scale(0.7);
+        transform-origin: top center;
+        margin-bottom: -90mm;
+    }
+}
+
+@media (max-width: 640px) {
+    #prescription-paper {
+        transform: scale(0.45);
+        transform-origin: top center;
+        margin-bottom: -160mm;
+    }
+}
+
+/* ========================================================
+   STANDARD A4 PRINT LAYOUT DIRECTIVES
+   ======================================================== */
+@media print {
+    body * {
+        visibility: hidden;
+        background: none !important;
+    }
+    
+    #prescription-paper, #prescription-paper * {
+        visibility: visible;
+    }
+    
+    #prescription-paper {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 210mm;
+        height: 297mm;
+        transform: none !important;
+        scale: none !important;
+        margin: 0 !important;
+        padding: 15mm !important;
+        box-shadow: none !important;
+        border: none !important;
+        background-color: #ffffff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        page-break-after: avoid;
+        page-break-before: avoid;
+        z-index: 99999;
+    }
+}
